@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>A Normal House 2 UPDATE [ GLOBAL ]</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:
+radial-gradient(circle at top,#143dff33 0%,transparent 40%),
+radial-gradient(circle at bottom,#00ff8855 0%,transparent 40%),
+linear-gradient(
+135deg,
+#000000,
+#050816,
+#07173f,
+#000000
+);
+background-size:400% 400%;
+animation:bg 15s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.panel{
+position:relative;
+z-index:5;
+padding:40px;
+border-radius:25px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.1);
+text-align:center;
+box-shadow:
+0 0 50px rgba(0,102,255,.2),
+0 0 100px rgba(0,255,136,.1);
+}
+
+.title{
+font-size:3rem;
+font-weight:900;
+margin-bottom:25px;
+
+background:linear-gradient(
+90deg,
+#00ff88,
+#00b7ff,
+#ffffff
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+animation:titleGlow 3s infinite alternate;
+}
+
+@keyframes titleGlow{
+from{
+filter:drop-shadow(0 0 10px #00ff88);
+}
+to{
+filter:drop-shadow(0 0 30px #0066ff);
+}
+}
+
+#countdown{
+font-size:6rem;
+font-weight:900;
+letter-spacing:6px;
+
+background:linear-gradient(
+90deg,
+#00ff88,
+#00b7ff,
+#ffffff,
+#00b7ff,
+#00ff88
+);
+
+background-size:300% auto;
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+animation:
+gradientMove 3s linear infinite,
+floatText 2s ease-in-out infinite;
+}
+
+@keyframes gradientMove{
+to{
+background-position:300% center;
+}
+}
+
+@keyframes floatText{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-8px);
+}
+}
+
+#message{
+display:none;
+font-size:3rem;
+font-weight:900;
+
+background:linear-gradient(
+90deg,
+#00ff88,
+#00b7ff,
+white
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+animation:titleGlow 1.5s infinite alternate;
+}
+
+.particle{
+position:absolute;
+font-size:30px;
+pointer-events:none;
+user-select:none;
+animation:rise linear infinite;
+filter:drop-shadow(0 0 8px currentColor);
+}
+
+@keyframes rise{
+from{
+transform:translateY(110vh) rotate(0deg);
+}
+to{
+transform:translateY(-120vh) rotate(360deg);
+}
+}
+</style>
+</head>
+<body>
+
+<div class="panel">
+
+<div class="title">
+A Normal House 2 UPDATE [ GLOBAL ]
+</div>
+
+<div id="countdown">13:00:00</div>
+
+<div id="message">
+A Normal House 2 DELOURS UPDATE IS OUT NOW
+</div>
+
+</div>
+
+<script>
+const STORAGE_KEY="ANH2_GLOBAL";
+const HOURS=13;
+
+let endTime=localStorage.getItem(STORAGE_KEY);
+
+if(!endTime){
+endTime=Date.now()+HOURS*60*60*1000;
+localStorage.setItem(STORAGE_KEY,endTime);
+}
+
+function update(){
+
+const now=Date.now();
+const diff=endTime-now;
+
+if(diff<=0){
+
+document.getElementById("countdown").style.display="none";
+document.getElementById("message").style.display="block";
+return;
+}
+
+const h=Math.floor(diff/3600000);
+const m=Math.floor((diff%3600000)/60000);
+const s=Math.floor((diff%60000)/1000);
+
+document.getElementById("countdown").textContent=
+String(h).padStart(2,"0")+":"+
+String(m).padStart(2,"0")+":"+
+String(s).padStart(2,"0");
+}
+
+update();
+setInterval(update,1000);
+
+const colors=[
+"#00ff88",
+"#00b7ff",
+"#ffffff",
+"#66a3ff"
+];
+
+for(let i=0;i<25;i++){
+
+const p=document.createElement("div");
+
+p.className="particle";
+p.innerHTML="❌";
+
+p.style.left=Math.random()*100+"vw";
+p.style.color=colors[Math.floor(Math.random()*colors.length)];
+
+p.style.animationDuration=
+(12+Math.random()*15)+"s";
+
+p.style.animationDelay=
+(-Math.random()*20)+"s";
+
+document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
